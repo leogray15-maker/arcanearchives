@@ -1,59 +1,28 @@
-# The Arcane Archives — Member Platform (Static)
+# Arcane Archives — Rebuild Foundation
 
-Dark, purple-accented member platform matching the design language of The Arcane Archives.
+A complete replacement starter for the Arcane Archives web app: static multi-page frontend, Firebase Authentication, Vercel API routes, Stripe subscription checkout/webhook foundation, Cloudflare Stream live-input creation, and Firestore security rules.
 
-## Pages included
+## Before deploying
+1. Copy `.env.example` into Vercel Project Settings → Environment Variables and fill every value.
+2. Replace the public Firebase web config in `firebase-config.js`.
+3. Enable Email/Password Authentication in Firebase.
+4. Create a recurring GBP £128/month Stripe Price and configure the webhook URL `/api/webhooks/stripe`.
+5. Configure Cloudflare Stream and create an API token with Stream read/write permissions.
+6. Add your admin Firebase UID to Firestore collection `admins`, document ID = UID. (The `ADMIN_EMAIL` fallback is also supported.)
+7. Deploy to Vercel and redeploy after changing environment variables.
 
-| File | Description |
-|------|-------------|
-| `index.html` | Public landing page (hero + membership card + realms) |
-| `login.html` | Member login (demo auth via localStorage) |
-| `dashboard.html` | Member dashboard with today’s tasks + card + platform overview |
-| `vault.html` | Full vault with 4 realms and protocols list |
-| `store.html` | Members-only Arcane Store |
-| `styles.css` | Shared design system |
+## Pages
+- `index.html` public landing
+- `login.html` registration / login
+- `dashboard.html` member home
+- `vault.html` learning library shell
+- `live.html` public broadcasts
+- `private-streams.html` private broadcasts
+- `calendar.html` member events
+- `store.html` member store shell
+- `admin.html` admin tools
 
-## Quick deploy on Vercel
+## Important production work still required
+This is a deployable foundation, not a finished production SaaS. Cloudflare webhook signature verification and live/offline event reconciliation are intentionally not enabled; recordings archive management, course/module CMS, admin member management, App Check, rate limiting, audit logging, full Stripe subscription reconciliation and customer portal edge cases need completing and testing before taking payments or relying on private broadcasts. The current stream list API issues playback tokens for members, but the generated playback manifest/player flow should be tested with your Cloudflare Stream account and player implementation. Use Stripe test mode until end-to-end tests pass.
 
-1. Download / unzip this folder.
-2. Go to [vercel.com](https://vercel.com) → Add New Project.
-3. Import the folder (or push to a GitHub repo and import the repo).
-4. Framework Preset: **Other** (or leave blank).
-5. Click Deploy.
-
-Your site will be live in under a minute.
-
-## Demo login
-
-Any email + password works in this static version.  
-It simply sets a localStorage flag and redirects to the dashboard.
-
-**For production** replace the login form with:
-- Clerk
-- Supabase Auth
-- Auth0
-- or a custom Vercel serverless function
-
-## Connecting Notion (content / gating)
-
-Recommended paths:
-
-1. **Fastest** — Use Super.so / Potion / NotionSites to turn selected Notion pages into password-protected member areas, then link them from the Vault.
-2. **More control** — Add a small Vercel serverless function that:
-   - Verifies the user session
-   - Uses a Notion Internal Integration token to fetch specific page content
-   - Returns it only to authenticated members
-
-Keep the heavy content (modules, protocols) in Notion or your preferred CMS and surface it behind the login gate.
-
-## Next steps you may want
-
-- Real authentication
-- Membership card physical fulfilment workflow
-- Made-to-order / print-on-demand for the Store
-- Watchtower & War Room live embeds
-- Daily Insight claim system
-
----
-
-Built to match the visual language of the existing Arcane Archives screenshots (dark surfaces, purple accents, membership card aesthetic, sidebar navigation).
+Never commit `.env`, Firebase service-account JSON, private keys, Stripe secrets or Cloudflare API tokens. If any credential has been exposed, revoke it and issue a new one.
