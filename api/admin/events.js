@@ -1,0 +1,2 @@
+import {db,requireAdmin,send,method,handler} from "../lib/admin.js";
+export default handler(async(req,res)=>{method(req,"POST");const user=await requireAdmin(req),{title,description="",startsAt,joinUrl=""}=req.body||{};if(!title||!startsAt)throw Object.assign(new Error("Title and start date are required"),{status:400});const ref=await db().collection("events").add({title,description,startsAt:new Date(startsAt).toISOString(),joinUrl,published:true,createdBy:user.uid,createdAt:new Date().toISOString()});send(res,200,{id:ref.id});});
