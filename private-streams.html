@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Members Stream · The Arcane Archives</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">△</div>
+        <span style="font-weight:600; font-size:0.9rem; letter-spacing:0.03em;">The Arcane Archives</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">The Archives</div>
+          <a href="dashboard.html" class="nav-item"><span class="icon">▦</span> Dashboard</a>
+          <a href="vault.html" class="nav-item"><span class="icon">▣</span> The Vault</a>
+          <a href="calendar.html" class="nav-item"><span class="icon">📅</span> Calendar</a>
+          <a href="live.html" class="nav-item"><span class="icon">▶</span> Public Streams</a>
+          <a href="private-streams.html" class="nav-item active"><span class="icon">🔒</span> Private Streams</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">LG</div>
+          <div class="user-info">
+            <div class="user-name">Leo Gray</div>
+            <div class="user-role">Member</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Private Members Broadcast</div>
+        </div>
+        <div class="topbar-right">
+          <span id="privateLiveIndicator" class="live-badge hidden"><span class="live-dot"></span> SECURE LIVE</span>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="greeting">
+          <h1>Exclusive Members-Only Stream</h1>
+          <p>Protected broadcast session. Verified membership required.</p>
+        </div>
+
+        <div class="stream-container" id="privateStreamContainer">
+          <div class="stream-offline" id="privateOfflineScreen">
+            <div style="font-size: 2.5rem;">🔒</div>
+            <div style="font-weight: 600; font-size: 1.1rem;">No Private Stream Currently Live</div>
+            <div style="font-size: 0.85rem; max-width: 400px;">When administrators initiate a private broadcast, secure access tokens validate your membership automatically.</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 1.5rem;">
+          <div class="panel-title">Session Details</div>
+          <h3 id="privateTitle" style="font-size: 1.1rem; margin-bottom: 0.4rem;">Standing by for secure broadcast...</h3>
+          <p id="privateDesc" style="color: var(--text-muted); font-size: 0.9rem;">Encrypted HLS/embed token validation active.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (!localStorage.getItem('arcane_demo_user')) {
+      alert('Authentication required for private streams.');
+      window.location.href = 'login.html';
+    }
+    const privateStream = JSON.parse(localStorage.getItem('arcane_private_stream') || '{"active": false, "title": "", "desc": "", "url": ""}');
+    if (privateStream.active && privateStream.url) {
+      document.getElementById('privateLiveIndicator').classList.remove('hidden');
+      document.getElementById('privateTitle').textContent = privateStream.title || 'Secure Members Livestream';
+      document.getElementById('privateDesc').textContent = privateStream.desc || '';
+      let embedUrl = privateStream.url;
+      if (embedUrl.includes('watch?v=')) embedUrl = embedUrl.replace('watch?v=', 'embed/');
+      else if (embedUrl.includes('youtu.be/')) embedUrl = embedUrl.replace('youtu.be/', 'www.youtube.com/embed/');
+      document.getElementById('privateStreamContainer').innerHTML = `<iframe src="${embedUrl}?autoplay=1" title="Private Livestream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+  </script>
+</body>
+</html>

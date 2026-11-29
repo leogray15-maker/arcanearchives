@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events Calendar · The Arcane Archives</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">△</div>
+        <span style="font-weight:600; font-size:0.9rem; letter-spacing:0.03em;">The Arcane Archives</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">The Archives</div>
+          <a href="dashboard.html" class="nav-item"><span class="icon">▦</span> Dashboard</a>
+          <a href="vault.html" class="nav-item"><span class="icon">▣</span> The Vault</a>
+          <a href="calendar.html" class="nav-item active"><span class="icon">📅</span> Calendar</a>
+          <a href="live.html" class="nav-item"><span class="icon">▶</span> Public Streams</a>
+          <a href="private-streams.html" class="nav-item"><span class="icon">🔒</span> Private Streams</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">LG</div>
+          <div class="user-info">
+            <div class="user-name">Leo Gray</div>
+            <div class="user-role">Member</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Events Calendar</div>
+        </div>
+        <div class="topbar-right">
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="reminderBanner" class="reminder-banner hidden">
+          <div class="reminder-content">
+            <div class="reminder-icon">⚡</div>
+            <div>
+              <div class="reminder-title" id="remindTitle">Upcoming Event</div>
+              <div class="reminder-desc" id="remindTimeDesc">Starts in less than 72 hours (UK Time).</div>
+            </div>
+          </div>
+          <a id="remindLink" href="#" class="btn btn-primary btn-sm" target="_blank">Join Call →</a>
+        </div>
+
+        <div class="greeting">
+          <h1>Scheduled Calls & Workshops</h1>
+          <p>All times automatically adjusted to UK Time (`Europe/London`).</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Upcoming Schedule</div>
+          <div id="eventsList" style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultEvents = [
+      {
+        id: 1,
+        title: "Community War Room Call",
+        description: "Weekly strategy review and Q&A session.",
+        date: new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
+        time: "19:00",
+        type: "Community Call",
+        url: "https://zoom.us",
+        isPublic: false
+      }
+    ];
+    let events = JSON.parse(localStorage.getItem('arcane_events') || JSON.stringify(defaultEvents));
+    const now = new Date();
+    let nearestEvent = null;
+
+    events.forEach(ev => {
+      const eventDateTime = new Date(`${ev.date}T${ev.time}:00`);
+      const diffHours = (eventDateTime - now) / (1000 * 60 * 60);
+      if (diffHours > 0 && diffHours <= 72) {
+        if (!nearestEvent || eventDateTime < new Date(`${nearestEvent.date}T${nearestEvent.time}:00`)) {
+          nearestEvent = ev;
+        }
+      }
+    });
+
+    if (nearestEvent) {
+      document.getElementById('reminderBanner').classList.remove('hidden');
+      document.getElementById('remindTitle').textContent = `UPCOMING: ${nearestEvent.title}`;
+      document.getElementById('remindTimeDesc').textContent = `${nearestEvent.date} at ${nearestEvent.time} GMT/BST — ${nearestEvent.description}`;
+      document.getElementById('remindLink').href = nearestEvent.url || '#';
+    }
+
+    const container = document.getElementById('eventsList');
+    container.innerHTML = events.map(ev => `
+      <div style="background: var(--surface-2); padding: 1rem 1.2rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border);">
+        <div>
+          <div style="font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem;">${ev.type} · ${ev.date} @ ${ev.time} UK</div>
+          <div style="font-weight: 600; font-size: 0.95rem;">${ev.title}</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;">${ev.description}</div>
+        </div>
+        <a href="${ev.url}" class="btn btn-ghost btn-sm" target="_blank">Access Link</a>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

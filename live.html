@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Live Streams · The Arcane Archives</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">△</div>
+        <span style="font-weight:600; font-size:0.9rem; letter-spacing:0.03em;">The Arcane Archives</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">The Archives</div>
+          <a href="dashboard.html" class="nav-item"><span class="icon">▦</span> Dashboard</a>
+          <a href="vault.html" class="nav-item"><span class="icon">▣</span> The Vault</a>
+          <a href="calendar.html" class="nav-item"><span class="icon">📅</span> Calendar</a>
+          <a href="live.html" class="nav-item active"><span class="icon">▶</span> Public Streams</a>
+          <a href="private-streams.html" class="nav-item"><span class="icon">🔒</span> Private Streams</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">LG</div>
+          <div class="user-info">
+            <div class="user-name">Leo Gray</div>
+            <div class="user-role">Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Public Broadcasts</div>
+        </div>
+        <div class="topbar-right">
+          <span id="liveStatusIndicator" class="live-badge hidden"><span class="live-dot"></span> LIVE NOW</span>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">Dashboard</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="greeting">
+          <h1>Public Broadcast Stream</h1>
+          <p>Watch live public sessions and community broadcasts without requiring an account.</p>
+        </div>
+
+        <div class="stream-container" id="streamContainer">
+          <div class="stream-offline" id="offlineScreen">
+            <div style="font-size: 2.5rem;">📡</div>
+            <div style="font-weight: 600; font-size: 1.1rem;">No Public Broadcast Currently Active</div>
+            <div style="font-size: 0.85rem; max-width: 400px;">Check the calendar for upcoming scheduled public sessions, or return when the broadcast commences.</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 1.5rem;">
+          <div class="panel-title">Current Broadcast Info</div>
+          <h3 id="streamTitle" style="font-size: 1.1rem; margin-bottom: 0.4rem;">Waiting for transmission...</h3>
+          <p id="streamDesc" style="color: var(--text-muted); font-size: 0.9rem;">The stream details will appear here as soon as the broadcast goes live.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const publicStream = JSON.parse(localStorage.getItem('arcane_public_stream') || '{"active": false, "title": "", "desc": "", "url": ""}');
+    if (publicStream.active && publicStream.url) {
+      document.getElementById('liveStatusIndicator').classList.remove('hidden');
+      document.getElementById('streamTitle').textContent = publicStream.title || 'Live Public Transmission';
+      document.getElementById('streamDesc').textContent = publicStream.desc || '';
+      let embedUrl = publicStream.url;
+      if (embedUrl.includes('watch?v=')) embedUrl = embedUrl.replace('watch?v=', 'embed/');
+      else if (embedUrl.includes('youtu.be/')) embedUrl = embedUrl.replace('youtu.be/', 'www.youtube.com/embed/');
+      document.getElementById('streamContainer').innerHTML = `<iframe src="${embedUrl}?autoplay=1" title="Public Livestream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+  </script>
+</body>
+</html>
