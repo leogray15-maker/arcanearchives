@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · The Arcane Archives</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">△</div>
+        <span style="font-weight:600; font-size:0.9rem; letter-spacing:0.03em;">The Arcane Archives</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">The Archives</div>
+          <a href="dashboard.html" class="nav-item active">
+            <span class="icon">▦</span> Dashboard
+          </a>
+          <a href="vault.html" class="nav-item">
+            <span class="icon">▣</span> The Vault
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">✦</span> Daily Insight
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">◎</span> War Room
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">◉</span> Live Calls
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">▶</span> Live Streams
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Markets</div>
+          <a href="#" class="nav-item">
+            <span class="icon">↗</span> Trading Floor
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">🌐</span> Watchtower
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">📈</span> Stock Picks
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">⚡</span> Signals
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">★</span> Bullion
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Members</div>
+          <a href="#" class="nav-item">
+            <span class="icon">⇄</span> Referrals
+          </a>
+          <a href="store.html" class="nav-item">
+            <span class="icon">🛍</span> Store
+          </a>
+          <a href="#" class="nav-item">
+            <span class="icon">⚙</span> Settings
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">LG</div>
+          <div class="user-info">
+            <div class="user-name">Leo Gray</div>
+            <div class="user-role">Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title">Dashboard</div>
+          <div class="market-ticker">
+            <div class="ticker-item">BTC <span class="ticker-up">+1.04%</span></div>
+            <div class="ticker-item">ETH <span class="ticker-up">+0.89%</span></div>
+            <div class="ticker-item">WTI <span class="ticker-down">-1.00%</span></div>
+            <div class="ticker-item">S&P <span class="ticker-up">+1.05%</span></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span style="font-size:0.8rem; color:var(--text-muted);">Balance £0.00</span>
+          <a href="store.html" class="btn btn-ghost btn-sm">Store</a>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="greeting">
+          <h1>Good afternoon, <span>Leo Gray</span>.</h1>
+          <p>Here’s what’s waiting for you today.</p>
+        </div>
+
+        <div class="dash-grid">
+          <!-- Today’s tasks -->
+          <div class="panel">
+            <div class="panel-title">Today</div>
+            <div class="task-list">
+              <div class="task-item">
+                <div class="task-icon">✦</div>
+                <div class="task-body">
+                  <div class="task-label">Every morning</div>
+                  <div class="task-title">Claim today’s Daily Insight</div>
+                  <div class="task-desc">Whatever Leo’s learning today. Keep the streak alive.</div>
+                </div>
+                <div class="task-arrow">→</div>
+              </div>
+              <div class="task-item">
+                <div class="task-icon">▣</div>
+                <div class="task-body">
+                  <div class="task-label">Your path</div>
+                  <div class="task-title">Continue in the Vault</div>
+                  <div class="task-desc">New here? Start with Escaping Hell. Don’t skip around.</div>
+                </div>
+                <div class="task-arrow">→</div>
+              </div>
+              <div class="task-item">
+                <div class="task-icon">◎</div>
+                <div class="task-body">
+                  <div class="task-label">Every week</div>
+                  <div class="task-title">Get on the War Room call</div>
+                  <div class="task-desc">Bring what you’re stuck on. Recorded if you miss it.</div>
+                </div>
+                <div class="task-arrow">→</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Membership card -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <div class="dash-card-logo">THE ARCANE ARCHIVES</div>
+              <div class="dash-card-badge">ADMIN</div>
+            </div>
+            <div class="dash-card-chip"></div>
+            <div class="dash-card-holder">CARD HOLDER</div>
+            <div class="dash-card-name">LEO GRAY</div>
+            <div class="dash-card-meta">
+              <div>
+                <span>BALANCE</span>
+                <strong>£0.00</strong>
+              </div>
+              <div style="text-align:right;">
+                <span>INSIGHT STREAK</span>
+                <strong>0 days</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform overview -->
+        <div style="margin-bottom:1rem; font-size:0.85rem; color:var(--text-muted);">
+          Your platform · Everything included in your membership
+        </div>
+        <div class="platform-grid">
+          <div class="platform-card">
+            <div class="platform-card-header">
+              <span>The Archives</span>
+              <span class="platform-card-badge">3,330+ MODULES</span>
+            </div>
+            <div class="platform-card-title">Knowledge Map</div>
+            <div style="flex:1; display:grid; place-items:center; color:var(--text-dim); font-size:0.85rem;">
+              Network visualisation
+            </div>
+            <div class="platform-card-stat">Vault</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-card-header">
+              <span>Every Week</span>
+              <span class="platform-card-badge live">ACTIVE</span>
+            </div>
+            <div class="platform-card-title">War Room</div>
+            <div style="flex:1; display:grid; place-items:center; color:var(--text-dim); font-size:0.85rem;">
+              Live call radar
+            </div>
+            <div class="platform-card-stat">Live</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-card-header">
+              <span>Markets</span>
+              <span class="platform-card-badge live">LIVE</span>
+            </div>
+            <div class="platform-card-title">Trading & Watchtower</div>
+            <div style="flex:1; display:grid; place-items:center; color:var(--text-dim); font-size:0.85rem;">
+              Chart / signals
+            </div>
+            <div class="platform-card-stat">Live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple auth guard for demo
+    if (!localStorage.getItem('arcane_demo_user')) {
+      // Uncomment the next line in production to force login
+      // window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>
